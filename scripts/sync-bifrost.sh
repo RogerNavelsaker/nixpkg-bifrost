@@ -15,8 +15,9 @@ nix flake update bifrost-src
 for attr in npmDepsHash:ui vendorHash:bifrost; do
   key=${attr%%:*}; pkg=${attr##*:}
   sed -i -E "s|$key = \"[^\"]*\"|$key = \"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"|" flake.nix
-  got=$(nix build ".#$pkg" --no-link 2>&1 | awk '/got:/{print $2}' | head -n1)
-  [ -n "$got" ] || { echo "no $key hash for $pkg" >&2; exit 1; }
+  build_log=$(nix build ".#$pkg" --no-link 2>&1 || true)
+  got=$(printf '%s\n' "$build_log" | awk '/got:/{print $2}' | head -n1 || true)
+  [ -n "$got" ] || { printf '%s\n' "$build_log" | tail -n 40 >&2; echo "no $key hash for $pkg" >&2; exit 1; }
   sed -i -E "s|$key = \"[^\"]*\"|$key = \"$got\"|" flake.nix
 done
 echo "bifrost $cur -> $new"
