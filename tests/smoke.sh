@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-image=bifrost:v2.7.0
+image=bifrost:v2.8.0
 if [[ $# -gt 0 ]]; then image=$1; fi
 name="bifrost-smoke-$$"
 network="$name-net"
