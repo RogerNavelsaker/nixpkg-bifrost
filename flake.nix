@@ -1,5 +1,5 @@
 {
-  description = "Bifrost 2.8.0 OCI image, built from pinned source with Nix";
+  description = "Bifrost 2.9.0 OCI image, built from pinned source with Nix";
   nixConfig = {
     extra-substituters = [
       "https://cache.nixos.org"
@@ -18,7 +18,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     bifrost-src = {
-      url = "github:maximhq/bifrost/310ffd6e4a27231083399c5f206b5ef8265f95e4";
+      url = "github:maximhq/bifrost/0b3f2a6bef7a6fe52f31fd7a7bde524d96a9492e";
       flake = false;
     };
   };
@@ -43,14 +43,14 @@
       };
       staticPkgs = pkgs.pkgsStatic;
       lib = pkgs.lib;
-      version = "2.8.0";
-      revision = "310ffd6e4a27231083399c5f206b5ef8265f95e4";
+      version = "2.9.0";
+      revision = "0b3f2a6bef7a6fe52f31fd7a7bde524d96a9492e";
       ui = pkgs.buildNpmPackage {
         pname = "bifrost-ui";
         inherit version;
         src = "${bifrost-src}/ui";
         nodejs = pkgs.nodejs_24;
-        npmDepsHash = "sha256-JtaSXBfz7toZ8gF9Jjq5iveV/b5obQNhA9VvjyvDky0=";
+        npmDepsHash = "sha256-dchF87p7YyNYNWuqb1E/fyVdjQy3q8Glj60UctcXKY4=";
         npmBuildScript = "build-enterprise";
         env.NODE_OPTIONS = "--max-old-space-size=8192";
         installPhase = ''
@@ -64,7 +64,7 @@
         inherit version;
         src = "${bifrost-src}/transports";
         subPackages = [ "bifrost-http" ];
-        vendorHash = "sha256-R14F3EEz1YMZy/DEH/oQIFsM9HTKyixCBmtPDwA3FWM=";
+        vendorHash = "sha256-UbWbAIohqDFLc8IZO8wKoxZlewh7CWxiVtKr9SFrpXk=";
         tags = [ "sqlite_static" ];
         ldflags = [ "-s" "-w" "-X" "main.Version=v${version}" "-extldflags=-static" ];
         trimpath = true;
