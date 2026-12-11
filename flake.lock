@@ -3,17 +3,17 @@
     "bifrost-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796771051,
-        "narHash": "sha256-ET4FrYBfVSvDc5k8VCexCar6g6rSRYSpWJqOqIVSRBU=",
+        "lastModified": 1796971129,
+        "narHash": "sha256-HfHBnBm1sCF5tKL+h7He5UvFIlSv2pEJlRJ7qoRrzZ8=",
         "owner": "maximhq",
         "repo": "bifrost",
-        "rev": "0b3f2a6bef7a6fe52f31fd7a7bde524d96a9492e",
+        "rev": "b87ffc62b8d40d4f3128189f620f639fb0f5d824",
         "type": "github"
       },
       "original": {
         "owner": "maximhq",
         "repo": "bifrost",
-        "rev": "0b3f2a6bef7a6fe52f31fd7a7bde524d96a9492e",
+        "rev": "b87ffc62b8d40d4f3128189f620f639fb0f5d824",
         "type": "github"
       }
     },
