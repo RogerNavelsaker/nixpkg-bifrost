@@ -1,5 +1,5 @@
 {
-  description = "Bifrost 2.9.1 OCI image, built from pinned source with Nix";
+  description = "Bifrost 2.9.2 OCI image, built from pinned source with Nix";
   nixConfig = {
     extra-substituters = [
       "https://cache.nixos.org"
@@ -18,7 +18,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     bifrost-src = {
-      url = "github:maximhq/bifrost/b87ffc62b8d40d4f3128189f620f639fb0f5d824";
+      url = "github:maximhq/bifrost/8dd4e5ce78e8571546a0020561ae66b141cc4ceb";
       flake = false;
     };
   };
@@ -43,8 +43,8 @@
       };
       staticPkgs = pkgs.pkgsStatic;
       lib = pkgs.lib;
-      version = "2.9.1";
-      revision = "b87ffc62b8d40d4f3128189f620f639fb0f5d824";
+      version = "2.9.2";
+      revision = "8dd4e5ce78e8571546a0020561ae66b141cc4ceb";
       ui = pkgs.buildNpmPackage {
         pname = "bifrost-ui";
         inherit version;
@@ -64,7 +64,7 @@
         inherit version;
         src = "${bifrost-src}/transports";
         subPackages = [ "bifrost-http" ];
-        vendorHash = "sha256-XJbkhxGNeVlk7KasO90CsBv/gRXkL1ANb8rLkVBrxdc=";
+        vendorHash = "sha256-zBXEX5Eo8LdmHGG9oyMvmCjcfh2/JpSuydsSSavZe0I=";
         tags = [ "sqlite_static" ];
         ldflags = [ "-s" "-w" "-X" "main.Version=v${version}" "-extldflags=-static" ];
         trimpath = true;
