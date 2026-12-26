@@ -2,3 +2,5 @@
 /result-*
 /.direnv/
 .devenv/
+.den/.cache
+.den/.gc-root

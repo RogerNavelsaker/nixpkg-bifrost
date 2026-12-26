@@ -1,0 +1,7 @@
+include = ["/workspace/common/main"]
+
+packages = ["rn.gh-ops", "rn.wt-ops", "rn.orca-ops", "nx.bun", "nx.git", "nx.gh", "nx.jq", "nx.ripgrep", "nx.worktrunk", "rn.browser-cli", "rn.canopy", "rn.flyscrape", "rn.linehash", "rn.mulch", "rn.seeds", "rn.pi-coding-agent", "rn.antigravity", "rn.claude-code", "rn.codex", "rn.cloudflare-cli", "rn.grist-cli", "rn.hevy-cli", "rn.strava-cli"]
+
+[cache]
+substituters = ["https://rogernavelsaker.cachix.org"]
+trusted_public_keys = ["rogernavelsaker.cachix.org-1:n1DtzMNhA9Rz4Kg3xlXOi/KceULu8VrMbs9WXyMFQNQ="]
