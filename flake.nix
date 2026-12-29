@@ -1,5 +1,5 @@
 {
-  description = "Bifrost 2.9.2 OCI image, built from pinned source with Nix";
+  description = "Bifrost 2.10.0 OCI image, built from pinned source with Nix";
   nixConfig = {
     extra-substituters = [
       "https://cache.nixos.org"
@@ -18,24 +18,24 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     bifrost-src = {
-      url = "github:maximhq/bifrost/8dd4e5ce78e8571546a0020561ae66b141cc4ceb";
+      url = "github:maximhq/bifrost/285b7e10fb13180c93c8d07d4aeba777c302dcbb";
       flake = false;
     };
   };
   outputs = { nixpkgs, bifrost-src, ... }:
     let
       system = "x86_64-linux";
-      goVersion = "1.27.4";
+      goVersion = "1.27.5";
       pkgs = import nixpkgs {
         inherit system;
         overlays = [
           (final: prev: {
-            # nixpkgs ships Go 1.27.3; upstream transports/go.mod requires 1.27.4.
+            # nixpkgs ships an older Go 1.27.x; upstream transports/go.mod requires 1.27.5.
             go_1_27 = prev.go_1_27.overrideAttrs (_: {
               version = goVersion;
               src = prev.fetchurl {
-                url = "https://go.dev/dl/go1.27.4.src.tar.gz";
-                hash = "sha256-c8+4VxrsDAEXdofbhxY9Rqog6XeWcncokaoXZU2aYJk=";
+                url = "https://go.dev/dl/go${goVersion}.src.tar.gz";
+                hash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
               };
             });
           })
@@ -43,14 +43,14 @@
       };
       staticPkgs = pkgs.pkgsStatic;
       lib = pkgs.lib;
-      version = "2.9.2";
-      revision = "8dd4e5ce78e8571546a0020561ae66b141cc4ceb";
+      version = "2.10.0";
+      revision = "285b7e10fb13180c93c8d07d4aeba777c302dcbb";
       ui = pkgs.buildNpmPackage {
         pname = "bifrost-ui";
         inherit version;
         src = "${bifrost-src}/ui";
         nodejs = pkgs.nodejs_24;
-        npmDepsHash = "sha256-dchF87p7YyNYNWuqb1E/fyVdjQy3q8Glj60UctcXKY4=";
+        npmDepsHash = "sha256-Pz/JCll64gSjwRRoXooQoTFBNrT67+6LVZyOtKxDxeo=";
         npmBuildScript = "build-enterprise";
         env.NODE_OPTIONS = "--max-old-space-size=8192";
         installPhase = ''
@@ -58,13 +58,13 @@
           cp -R out/. "$out/"
         '';
       };
-      # The transports module requires Go 1.27.4 (overlay above).
+      # The transports module requires Go 1.27.5 (overlay above).
       bifrost = staticPkgs.buildGoLatestModule {
         pname = "bifrost";
         inherit version;
         src = "${bifrost-src}/transports";
         subPackages = [ "bifrost-http" ];
-        vendorHash = "sha256-zBXEX5Eo8LdmHGG9oyMvmCjcfh2/JpSuydsSSavZe0I=";
+        vendorHash = "sha256-rGqFVjf6OEsRkG/DnU9iRYVctf1GNo2iYtXFkKZ4nTw=";
         tags = [ "sqlite_static" ];
         ldflags = [ "-s" "-w" "-X" "main.Version=v${version}" "-extldflags=-static" ];
         trimpath = true;
