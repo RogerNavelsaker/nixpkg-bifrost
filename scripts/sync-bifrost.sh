@@ -12,6 +12,13 @@ rev=$(git ls-remote "$repo" "refs/tags/$tag^{}" | awk '{print $1}')
 sed -i -E "s|bifrost/[0-9a-f]{40}\"|bifrost/$rev\"|; s|revision = \"[0-9a-f]{40}\"|revision = \"$rev\"|; s|version = \"$cur\"|version = \"$new\"|; s|Bifrost $cur|Bifrost $new|" flake.nix
 sed -i "s|$cur|$new|g" README.md tests/smoke.sh
 nix flake update bifrost-src
+req_go=$(curl -fsSL "https://raw.githubusercontent.com/maximhq/bifrost/$rev/transports/go.mod" | awk '/^go [0-9]+\.[0-9]+/{print $2; exit}')
+cur_go=$(grep -oE 'goVersion = "[0-9.]+"' flake.nix | head -n1 | sed -E 's/.*"(.*)"/\1/')
+if [ -n "$req_go" ] && [ "$req_go" != "$cur_go" ]; then
+  go_hash=$(nix store prefetch-file --json "https://go.dev/dl/go${req_go}.src.tar.gz" | sed -n 's/.*"hash": *"\([^"]*\)".*/\1/p')
+  [ -n "$go_hash" ] || { echo "failed to prefetch go${req_go}.src.tar.gz" >&2; exit 1; }
+  sed -i -E "s|goVersion = \"$cur_go\"|goVersion = \"$req_go\"|; s|requires $cur_go|requires $req_go|g; s|hash = \"sha256-[^\"]+\";|hash = \"$go_hash\";|" flake.nix
+fi
 for attr in npmDepsHash:ui vendorHash:bifrost; do
   key=${attr%%:*}; pkg=${attr##*:}
   sed -i -E "s|$key = \"[^\"]*\"|$key = \"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"|" flake.nix
